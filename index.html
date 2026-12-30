@@ -452,6 +452,58 @@
     footer ul { list-style: none; margin: 0; padding: 0; }
     footer li { margin-bottom: 8px; }
     footer li button { background: none; border: 0; padding: 0; color: var(--muted); cursor: pointer; font-size: 12px; }
+
+    .toast{position:fixed;left:50%;bottom:88px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 18px;font-size:12px;z-index:90;opacity:0;pointer-events:none;transition:opacity .25s;white-space:nowrap}
+    .toast.show{opacity:1}
+    .wa-float{position:fixed;bottom:18px;inset-inline-end:16px;z-index:50;background:var(--wa);color:#fff;padding:11px 16px;border-radius:999px;font-size:12px;font-weight:600;box-shadow:0 4px 14px rgba(0,0,0,.2)}
+    .faq{margin-top:48px;max-width:760px}
+    .faq h3,.steps h3{font-size:15px}
+    .faq details{border-bottom:1px solid var(--line);padding:12px 0;font-size:13px}
+    .faq summary{cursor:pointer;font-weight:600}
+    .faq p{color:var(--muted);margin:8px 0 0}
+    .steps{margin-top:48px}
+    .steps ol{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;padding:0;list-style-position:inside}
+    .steps li{background:var(--surface);padding:16px;font-size:13px}
+    .invalid{border-color:var(--danger)!important}
+    body.locked{overflow:hidden}
+    @media (max-width:580px){
+      .grid{grid-template-columns:repeat(2,1fr);gap:20px 10px}
+      .meta-top{flex-direction:column;gap:2px;font-size:12px}
+      .nav-wrap{padding:0 10px;gap:6px}
+      .brand{font-size:13px;letter-spacing:1.5px}
+      .nav-actions{gap:4px}
+      .icon-btn{padding:5px 7px;font-size:11px}
+    }
+
+    /* ===== Premium touches ===== */
+    .announce{overflow:hidden;white-space:nowrap;direction:ltr}
+    .announce span{display:inline-block;animation:slide 18s linear infinite;padding-left:100%}
+    @keyframes slide{from{transform:translateX(0)}to{transform:translateX(-100%)}}
+    .hero img{animation:zoom 14s ease-out forwards}
+    @keyframes zoom{from{transform:scale(1.12)}to{transform:scale(1)}}
+    .filters{display:flex;gap:8px;overflow-x:auto;margin:-8px 0 22px;padding:2px}
+    .chip{border:1px solid var(--line);background:#fff;color:var(--ink);padding:7px 16px;font-size:12px;border-radius:999px;cursor:pointer;white-space:nowrap}
+    .chip.active{background:var(--ink);color:#fff;border-color:var(--ink)}
+    .fav{position:absolute;top:8px;inset-inline-end:8px;width:32px;height:32px;border:0;border-radius:50%;background:#fff;color:var(--ink);cursor:pointer;font-size:16px;line-height:1}
+    .story{background:var(--ink);color:#fff;text-align:center;padding:72px 24px;margin-top:56px}
+    .story small{letter-spacing:4px;font-size:11px;opacity:.7}
+    .story h2{font-size:clamp(24px,4vw,42px);font-weight:300;margin:14px auto;max-width:720px}
+    .story p{max-width:520px;margin:0 auto;color:#bbb;font-size:13px}
+    .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}
+    .reveal.in{opacity:1;transform:none}
+    .to-top{position:fixed;bottom:18px;inset-inline-start:16px;z-index:50;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer;display:none}
+    .to-top.show{display:block}
+    .zoom{overflow:hidden;cursor:zoom-in}
+    .zoom img{width:100%;aspect-ratio:3/4;object-fit:cover;display:block;transition:transform .35s}
+    .zoom.on{cursor:zoom-out}
+    .zoom.on img{transform:scale(1.9)}
+    .qv-row{display:flex;gap:8px;align-items:center;margin-top:12px}
+    .qv-acc{border-bottom:1px solid var(--line);padding:10px 0;font-size:12px}
+    .qv-acc summary{cursor:pointer;font-weight:600}
+    .product,.modal-card{animation:rise .45s ease both}
+    @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+    button:focus-visible,a:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+    @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
   </style>
 </head>
 <body>
@@ -508,6 +560,7 @@
       </div>
     </div>
 
+    <div class="filters" id="filters"></div>
     <div class="grid" id="product-grid"></div>
 
     <section class="editorial">
@@ -524,7 +577,28 @@
         <p id="ed3-p"></p>
       </div>
     </section>
+
+    <section class="steps">
+      <h3 id="how-t"></h3>
+      <ol><li id="how-1"></li><li id="how-2"></li><li id="how-3"></li></ol>
+    </section>
+
+    <section class="faq">
+      <h3 id="faq-t"></h3>
+      <div id="faq-list"></div>
+    </section>
   </main>
+
+  <section class="story reveal">
+    <small>AUVEN CO.</small>
+    <h2 id="story-t"></h2>
+    <p id="story-p"></p>
+  </section>
+
+  <button type="button" class="to-top" id="to-top" aria-label="Top" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+  <a class="wa-float" id="wa-float" href="https://wa.me/96565549841" target="_blank" rel="noopener"></a>
+  <div class="toast" id="toast" role="status"></div>
 
   <div class="backdrop" id="backdrop" onclick="closeCart()"></div>
   <aside class="drawer" id="drawer">
@@ -538,6 +612,11 @@
 
       <div class="form-block">
         <h3 id="delivery-heading"></h3>
+
+        <div class="field">
+          <label for="name" id="name-label"></label>
+          <input id="name" type="text" autocomplete="name" oninput="recalc()" />
+        </div>
 
         <div class="row-2">
           <div class="field">
@@ -644,6 +723,7 @@
       </div>
       <button type="button" class="add-btn" onclick="saveAccount()" id="acc-save"></button>
       <div class="msg-ok" id="acc-msg"></div>
+      <button type="button" class="remove-link" onclick="clearData()" id="acc-clear"></button>
 
       <h3 style="margin:18px 0 8px; font-size:13px;" id="acc-orders-title"></h3>
       <div id="acc-orders"></div>
@@ -714,12 +794,41 @@
     const WHATSAPP_PHONE = "96565549841";
     const STORAGE_KEY_ACC = "auven_account_v2";
     const STORAGE_KEY_ORDERS = "auven_orders_v2";
+    const STORAGE_KEY_CART = "auven_cart_v1";
+    const STORAGE_KEY_LANG = "auven_lang_v1";
+    const store = {
+      get(k, d) { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } },
+      set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} },
+      del(k) { try { localStorage.removeItem(k); } catch {} }
+    };
+    const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
+    const colorName = (en) => {
+      if (state.lang === "en") return en;
+      for (const p of PRODUCTS) for (const c of p.colors) if (c.name === en) return c.ar;
+      return en;
+    };
+    const cleanPhone = (v) => v
+      .replace(/[٠-٩]/g, (d) => "٠١٢٣٤٥٦٧٨٩".indexOf(d))
+      .replace(/[\s\-()]/g, "")
+      .replace(/^(\+965|00965)/, "");
 
     const I18N = {
       ar: {
         dir: "rtl",
+        all: "الكل", favs: "المفضلة", noMatch: "ما في هوديز بهذا الاختيار حالياً.",
+        storyT: "البداية هادئة. الحضور واضح.", storyP: "AUVEN A.01 أول هودي من AUVEN CO. قطعة واحدة نبدأ بها، لتلبسها كل يوم.",
+        share: "مشاركة", qtyL: "الكمية", care: "العناية بالقطعة", careP: "اغسله مقلوباً بماء بارد، وجففه بعيداً عن الحرارة العالية. راجع بطاقة العناية على القطعة.",
+        ship: "التوصيل والاستبدال",
+        nameLabel: "الاسم", choose: "اختر المحافظة",
+        errAddr: "أكمل المحافظة والمنطقة والقطعة والشارع والمنزل.",
+        added: "تمت الإضافة إلى السلة", waFloat: "استفسر واتساب", reorder: "أعد الطلب",
+        clearData: "مسح بياناتي من هذا الجهاز", cleared: "تم مسح بياناتك.",
+        howT: "كيف تطلب؟", how1: "اختر الهودي والمقاس وأضفه للسلة.", how2: "عبّئ عنوانك ورقمك.", how3: "أرسل الطلب بالواتساب ونؤكد لك التوصيل.",
+        faqT: "أسئلة شائعة",
+        faq: [["كم سعر التوصيل؟","يُحدّد حسب موقعك عند التواصل عبر الواتساب."],["كيف أختار مقاسي؟","قِس هودي مريح عندك وقارنه بجدول المقاسات."],["هل يمكن الاستبدال؟","الاستبدال متاح خلال 14 يوماً."]],
+        
         langToggle: "EN",
-        announce: "AUVEN A.01 — أول إصدار هوديز من AUVEN CO. • استخدم كود Nazeir$ لخصم 2.000 د.ك",
+        announce: "أفضل هوديات مريحة ومناسبة لكل يوم — AUVEN CO.",
         navCatalog: "الهوديز",
         navSizes: "دليل المقاسات",
         navPolicies: "التوصيل والاستبدال",
@@ -803,8 +912,20 @@
       },
       en: {
         dir: "ltr",
+        all: "All", favs: "Favourites", noMatch: "No hoodies match this choice yet.",
+        storyT: "A quiet start. A clear presence.", storyP: "AUVEN A.01 is the first hoodie from AUVEN CO. One piece to begin with, made for every day.",
+        share: "Share", qtyL: "Quantity", care: "Care", careP: "Wash inside out in cold water and keep away from high heat. Check the care label on your piece.",
+        ship: "Delivery & Exchange",
+        nameLabel: "Name", choose: "Choose governorate",
+        errAddr: "Please complete governorate, area, block, street and house.",
+        added: "Added to bag", waFloat: "Ask on WhatsApp", reorder: "Order again",
+        clearData: "Delete my data from this device", cleared: "Your data was deleted.",
+        howT: "How to order", how1: "Pick a hoodie and size, then add it to your bag.", how2: "Enter your address and phone.", how3: "Send on WhatsApp and we confirm delivery.",
+        faqT: "FAQ",
+        faq: [["How much is delivery?","It depends on your location and is confirmed on WhatsApp."],["How do I pick a size?","Measure a hoodie that fits you and compare it with the size guide."],["Can I exchange?","Exchanges are available within 14 days."]],
+        
         langToggle: "AR",
-        announce: "AUVEN A.01 — First hoodie release by AUVEN CO. • Use code Nazeir$ for 2.000 KWD off",
+        announce: "The most comfortable everyday hoodies — AUVEN CO.",
         navCatalog: "Hoodies",
         navSizes: "Size Guide",
         navPolicies: "Shipping & Returns",
@@ -898,10 +1019,7 @@
         img: "./IMG_9646.png",
         storyAr: "أول قطعة من AUVEN CO. صُممت لتكون الاختيار الصحيح في كل يوم؛ مريحة جداً من أول لبسة بملمس ناعم وقصّة متزنة تمنحك حضوراً هادئاً وأنيقاً بدون تكلّف. قطعة أساسية تستحق تكون في خزانتك.",
         storyEn: "The first piece from AUVEN CO., crafted to be the right choice every single day—exceptionally comfortable from the first wear with a soft feel and balanced silhouette for effortless presence.",
-        colors: [
-          { name: "Black", hex: "#141414" },
-          { name: "Charcoal", hex: "#4a4a4e" }
-        ],
+        colors: [{ name: "Black", ar: "أسود", hex: "#141414" }],
         sizes: ["S", "M", "L", "XL"]
       },
       {
@@ -913,10 +1031,7 @@
         img: "./IMG_9646.png",
         storyAr: "نسخة بلمسة مغسولة هادئة تحافظ على نفس الراحة اليومية التي تميز أول هودي من AUVEN CO. — إذا كنت تبحث عن قطعة مريحة وسهلة التنسيق، فهذا هو الاختيار الصحيح.",
         storyEn: "A subtle washed finish keeping the signature all-day comfort of our first AUVEN CO. hoodie—if you want an easy, refined staple, this is the right choice.",
-        colors: [
-          { name: "Slate", hex: "#5a5d62" },
-          { name: "Black", hex: "#0f0f0f" }
-        ],
+        colors: [{ name: "Washed Slate", ar: "رمادي مغسول", hex: "#5a5d62" }],
         sizes: ["M", "L", "XL"]
       },
       {
@@ -928,10 +1043,7 @@
         img: "./IMG_9646.png",
         storyAr: "لون هادئ يناسب كل الإطلالات مع راحة فائقة من الداخل وتفصيل أنيق من الخارج — الاختيار الصحيح لمن يقدّر البساطة المترفة.",
         storyEn: "A calm tone that pairs effortlessly with everything, combining plush interior comfort with clean exterior lines—the right choice for quiet elegance.",
-        colors: [
-          { name: "Stone", hex: "#c8c5be" },
-          { name: "Black", hex: "#141414" }
-        ],
+        colors: [{ name: "Stone", ar: "رمادي فاتح", hex: "#c8c5be" }],
         sizes: ["S", "M", "L", "XL"]
       }
     ];
@@ -945,7 +1057,9 @@
       pickedColor: {},
       pickedSize: {},
       cart: [],
-      promo: null
+      promo: null,
+      filter: "all",
+      favs: []
     };
 
     PRODUCTS.forEach((p) => {
@@ -956,7 +1070,9 @@
     const fmt = (n) => `${Number(n).toFixed(3)} ${I18N[state.lang].curr}`;
 
     function fillGovSelect(el, selectedIndex) {
-      el.innerHTML = I18N[state.lang].govs.map((g, i) => `<option value="${g}" ${i === selectedIndex ? "selected" : ""}>${g}</option>`).join("");
+      const t = I18N[state.lang];
+      el.innerHTML = [t.choose, ...t.govs].map((g, i) => `<option value="${i ? g : ""}">${g}</option>`).join("");
+      el.selectedIndex = selectedIndex;
     }
 
     function applyLang() {
@@ -967,7 +1083,9 @@
       document.documentElement.lang = state.lang;
       document.documentElement.dir = t.dir;
       document.getElementById("lang-btn").textContent = t.langToggle;
-      document.getElementById("announce-bar").textContent = t.announce;
+      document.getElementById("announce-bar").innerHTML = `<span dir="${t.dir}">${t.announce}</span>`;
+      document.getElementById("story-t").textContent = t.storyT;
+      document.getElementById("story-p").textContent = t.storyP;
       document.getElementById("nav-catalog").textContent = t.navCatalog;
       document.getElementById("nav-sizes").textContent = t.navSizes;
       document.getElementById("nav-policies").textContent = t.navPolicies;
@@ -1042,6 +1160,14 @@
       document.getElementById("foot-contact-title").textContent = t.footContact;
       document.getElementById("foot-kw").textContent = t.footKw;
 
+      for (const [id, key] of [["name-label","nameLabel"],["how-t","howT"],["how-1","how1"],["how-2","how2"],["how-3","how3"],["faq-t","faqT"],["wa-float","waFloat"],["acc-clear","clearData"]])
+        document.getElementById(id).textContent = t[key];
+      document.getElementById("faq-list").innerHTML = t.faq.map(([q, a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join("");
+      document.getElementById("form-err").textContent = "";
+      document.getElementById("acc-msg").textContent = "";
+      if (state.promo) document.getElementById("promo-msg").textContent = t.promoOk;
+      else document.getElementById("promo-msg").textContent = "";
+
       renderCatalog();
       renderOrders();
       recalc();
@@ -1049,25 +1175,34 @@
 
     function toggleLang() {
       state.lang = state.lang === "ar" ? "en" : "ar";
+      store.set(STORAGE_KEY_LANG, state.lang);
       applyLang();
     }
 
     function renderCatalog() {
       const t = I18N[state.lang];
       const sort = document.getElementById("sort-select").value;
-      const list = [...PRODUCTS];
+      let list = PRODUCTS.filter((p) => state.filter === "all" ||
+        (state.filter === "fav" ? state.favs.includes(p.id) : p.sizes.includes(state.filter)));
       if (sort === "price-asc") list.sort((a, b) => a.price - b.price);
       if (sort === "price-desc") list.sort((a, b) => b.price - a.price);
+
+      document.getElementById("filters").innerHTML = ["all", "S", "M", "L", "XL", "fav"].map((f) => `
+        <button type="button" class="chip ${state.filter === f ? "active" : ""}" onclick="setFilter('${f}')">
+          ${f === "all" ? t.all : f === "fav" ? `${t.favs} (${state.favs.length})` : f}
+        </button>`).join("");
 
       document.getElementById("product-grid").innerHTML = list.map((p) => {
         const name = state.lang === "ar" ? p.nameAr : p.nameEn;
         const activeColor = state.pickedColor[p.id];
         const activeSize = state.pickedSize[p.id];
+        const fav = state.favs.includes(p.id);
         return `
           <article class="product">
             <div class="media">
-              <img src="${p.img}" alt="${name}" />
+              <img src="${p.img}" alt="${name}" loading="lazy" />
               <span class="badge">${p.code}</span>
+              <button type="button" class="fav" aria-pressed="${fav}" aria-label="${t.favs}" onclick="toggleFav('${p.id}')">${fav ? "♥" : "♡"}</button>
               <button type="button" class="quick-view" onclick="openQuickView('${p.id}')">${t.quickView}</button>
             </div>
             <div class="meta">
@@ -1075,24 +1210,17 @@
                 <span class="title">${name}</span>
                 <span class="price">${fmt(p.price)}</span>
               </div>
-              <div class="sub-meta">${t.colorLbl}: ${activeColor}</div>
+              <div class="sub-meta">${t.colorLbl}: ${colorName(activeColor)}</div>
               <div class="swatches">
-                ${p.colors.map((c) => `
-                  <button type="button" class="swatch ${c.name === activeColor ? "active" : ""}"
-                    style="background:${c.hex}" onclick="pickColor('${p.id}','${c.name}')"></button>
-                `).join("")}
+                ${p.colors.map((c) => `<button type="button" class="swatch active" style="background:${c.hex}" aria-label="${colorName(c.name)}"></button>`).join("")}
               </div>
               <div class="sizes-row">
-                ${p.sizes.map((s) => `
-                  <button type="button" class="size-btn ${s === activeSize ? "active" : ""}"
-                    onclick="pickSize('${p.id}','${s}')">${s}</button>
-                `).join("")}
+                ${p.sizes.map((z) => `<button type="button" class="size-btn ${z === activeSize ? "active" : ""}" onclick="pickSize('${p.id}','${z}')">${z}</button>`).join("")}
               </div>
               <button type="button" class="add-btn" onclick="addToCart('${p.id}')">${t.addToCart}</button>
             </div>
-          </article>
-        `;
-      }).join("");
+          </article>`;
+      }).join("") || `<p style="color:var(--muted)">${t.noMatch}</p>`;
     }
 
     function pickColor(id, color) { state.pickedColor[id] = color; renderCatalog(); }
@@ -1106,6 +1234,7 @@
       if (found) found.qty += 1;
       else state.cart.push({ id: p.id, code: p.code, nameAr: p.nameAr, nameEn: p.nameEn, price: p.price, img: p.img, color, size, qty: 1 });
       recalc();
+      toast(I18N[state.lang].added);
       openCart();
     }
 
@@ -1155,15 +1284,17 @@
       const street = document.getElementById("street").value.trim() || "-";
       const house = document.getElementById("house").value.trim() || "-";
       const phone = document.getElementById("phone").value.trim() || "-";
+      const customer = document.getElementById("name").value.trim() || "-";
       const notes = document.getElementById("notes").value.trim() || "-";
       const items = state.cart.map((i, idx) => {
         const name = state.lang === "ar" ? i.nameAr : i.nameEn;
-        return `${idx + 1}. ${name} (${i.color}, ${i.size}) x${i.qty} — ${fmt(i.price * i.qty)}`;
+        return `${idx + 1}. ${name} (${colorName(i.color)}, ${i.size}) x${i.qty} — ${fmt(i.price * i.qty)}`;
       }).join("\n");
 
       return [
         "طلب جديد — AUVEN CO. (AUVEN A.01)",
         items || "-",
+        `الاسم: ${customer}`,
         `المحافظة: ${gov}`,
         `المدينة/المنطقة: ${city}`,
         `القطعة: ${block} | الشارع: ${street} | المنزل: ${house}`,
@@ -1196,7 +1327,7 @@
                   <strong>${name}</strong>
                   <span>${fmt(item.price * item.qty)}</span>
                 </div>
-                <div style="font-size:11px; color:var(--muted);">${t.colorLbl}: ${item.color} • ${t.sizeLbl}: ${item.size}</div>
+                <div style="font-size:11px; color:var(--muted);">${t.colorLbl}: ${colorName(item.color)} • ${t.sizeLbl}: ${item.size}</div>
                 <div style="display:flex; justify-content:space-between; align-items:center;">
                   <div class="qty">
                     <button type="button" onclick="changeQty(${idx},-1)">-</button>
@@ -1210,6 +1341,8 @@
           `;
         }).join("");
       }
+
+      store.set(STORAGE_KEY_CART, { cart: state.cart, promo: state.promo });
 
       const s = calcSummary();
       document.getElementById("t-sub").textContent = fmt(s.subtotal);
@@ -1225,28 +1358,42 @@
     function handleCheckout(e) {
       const t = I18N[state.lang];
       const err = document.getElementById("form-err");
-      const phone = document.getElementById("phone").value.trim();
-      if (!state.cart.length) { e.preventDefault(); err.textContent = t.errCart; return false; }
-      if (phone.length < 7) { e.preventDefault(); err.textContent = t.errPhone; return false; }
-      err.textContent = "";
+      const stop = (m) => { e.preventDefault(); err.textContent = m; return false; };
+      document.querySelectorAll(".invalid").forEach((el) => el.classList.remove("invalid"));
+      if (!state.cart.length) return stop(t.errCart);
 
-      const s = calcSummary();
-      const orders = JSON.parse(localStorage.getItem(STORAGE_KEY_ORDERS) || "[]");
+      const missing = ["gov-select", "city-input", "block", "street", "house"]
+        .map((id) => document.getElementById(id)).filter((el) => !el.value.trim());
+      if (missing.length) { missing.forEach((el) => el.classList.add("invalid")); missing[0].focus(); return stop(t.errAddr); }
+
+      const phoneEl = document.getElementById("phone");
+      if (!/^[24569]\d{7}$/.test(cleanPhone(phoneEl.value))) { phoneEl.classList.add("invalid"); phoneEl.focus(); return stop(t.errPhone); }
+      err.textContent = "";
+      recalc();
+
+      const orders = store.get(STORAGE_KEY_ORDERS, []);
       orders.unshift({
-        date: new Date().toLocaleString(),
-        total: fmt(s.total),
-        loc: `${document.getElementById("gov-select").value} - ${document.getElementById("city-input").value.trim() || "-"}`
+        date: new Date().toLocaleString("en-GB"),
+        total: calcSummary().total,
+        loc: `${document.getElementById("gov-select").value} - ${document.getElementById("city-input").value.trim()}`,
+        items: state.cart.map((i) => ({ ...i }))
       });
-      localStorage.setItem(STORAGE_KEY_ORDERS, JSON.stringify(orders.slice(0, 15)));
+      store.set(STORAGE_KEY_ORDERS, orders.slice(0, 15));
       renderOrders();
       return true;
     }
 
     function copySummary() {
-      const s = calcSummary();
-      navigator.clipboard?.writeText(buildSummaryText(s));
-      document.getElementById("copy-msg").textContent = I18N[state.lang].copied;
-      setTimeout(() => { document.getElementById("copy-msg").textContent = ""; }, 2000);
+      const text = buildSummaryText(calcSummary());
+      const done = () => toast(I18N[state.lang].copied);
+      const fallback = () => {
+        const a = document.createElement("textarea");
+        a.value = text; document.body.appendChild(a); a.select();
+        const ok = document.execCommand && document.execCommand("copy");
+        a.remove(); if (ok) done();
+      };
+      if (navigator.clipboard) navigator.clipboard.writeText(text).then(done, fallback);
+      else fallback();
     }
 
     function saveAccount() {
@@ -1259,7 +1406,8 @@
         street: document.getElementById("acc-street").value.trim(),
         house: document.getElementById("acc-house").value.trim()
       };
-      localStorage.setItem(STORAGE_KEY_ACC, JSON.stringify(acc));
+      store.set(STORAGE_KEY_ACC, acc);
+      document.getElementById("name").value = acc.name;
       document.getElementById("phone").value = acc.phone;
       document.getElementById("gov-select").selectedIndex = acc.govIdx;
       document.getElementById("city-input").value = acc.city;
@@ -1271,7 +1419,7 @@
     }
 
     function loadAccount() {
-      const acc = JSON.parse(localStorage.getItem(STORAGE_KEY_ACC) || "null");
+      const acc = store.get(STORAGE_KEY_ACC, null);
       if (!acc) return;
       document.getElementById("acc-name").value = acc.name || "";
       document.getElementById("acc-phone").value = acc.phone || "";
@@ -1282,6 +1430,7 @@
       document.getElementById("acc-house").value = acc.house || "";
 
       document.getElementById("phone").value = acc.phone || "";
+      document.getElementById("name").value = acc.name || "";
       document.getElementById("gov-select").selectedIndex = acc.govIdx || 0;
       document.getElementById("city-input").value = acc.city || "";
       document.getElementById("block").value = acc.block || "";
@@ -1290,50 +1439,147 @@
     }
 
     function renderOrders() {
-      const orders = JSON.parse(localStorage.getItem(STORAGE_KEY_ORDERS) || "[]");
+      const t = I18N[state.lang];
+      const orders = store.get(STORAGE_KEY_ORDERS, []);
       const box = document.getElementById("acc-orders");
       if (!orders.length) {
-        box.innerHTML = `<p style="font-size:12px; color:var(--muted);">${I18N[state.lang].noOrders}</p>`;
+        box.innerHTML = `<p style="font-size:12px; color:var(--muted);">${t.noOrders}</p>`;
         return;
       }
-      box.innerHTML = orders.map((o) => `
+      box.innerHTML = orders.map((o, n) => `
         <div class="order-history-item">
-          <div><strong>${o.total}</strong> • ${o.date}</div>
-          <div>${o.loc}</div>
+          <div><strong>${typeof o.total === "number" ? fmt(o.total) : esc(o.total)}</strong> • ${esc(o.date)}</div>
+          <div>${esc(o.loc)}</div>
+          ${o.items ? `<button type="button" class="remove-link" onclick="reorder(${n})">${t.reorder}</button>` : ""}
         </div>
       `).join("");
     }
 
     function openQuickView(id) {
+      const t = I18N[state.lang];
       const p = PRODUCTS.find((x) => x.id === id);
       const name = state.lang === "ar" ? p.nameAr : p.nameEn;
       const story = state.lang === "ar" ? p.storyAr : p.storyEn;
       document.getElementById("qv-content").innerHTML = `
-        <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:18px;">
-          <img src="${p.img}" alt="${name}" style="width:100%; aspect-ratio:3/4; object-fit:cover; background:var(--surface);" />
+        <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:18px; clear:both; padding-top:10px;">
+          <div class="zoom" onclick="this.classList.toggle('on')"><img src="${p.img}" alt="${name}" /></div>
           <div>
             <div style="font-size:11px; color:var(--muted);">${p.code}</div>
             <h2 style="margin:6px 0; font-size:20px;">${name}</h2>
             <div style="font-size:16px; font-weight:700; margin-bottom:6px;">${fmt(p.price)}</div>
-            <div class="qv-note">${I18N[state.lang].rightChoice}</div>
+            <div class="qv-note">${t.rightChoice}</div>
             <p class="qv-story">${story}</p>
-            <button type="button" class="add-btn" onclick="addToCart('${p.id}'); closeModal('qv-modal');">${I18N[state.lang].addToCart}</button>
+            <div class="qv-note">${t.colorLbl}: ${colorName(state.pickedColor[id])}</div>
+            <div class="sizes-row">
+              ${p.sizes.map((z) => `<button type="button" class="size-btn ${z === state.pickedSize[id] ? "active" : ""}" onclick="pickSize('${id}','${z}'); openQuickView('${id}')">${z}</button>`).join("")}
+            </div>
+            <div class="qv-row">
+              <label for="qv-qty" style="font-size:12px;">${t.qtyL}</label>
+              <select id="qv-qty">${[1,2,3,4,5].map((n) => `<option>${n}</option>`).join("")}</select>
+              <button type="button" class="chip" onclick="shareProduct('${id}')">${t.share}</button>
+              <button type="button" class="chip" onclick="closeModal('qv-modal'); openModal('size-modal')">${t.navSizes}</button>
+            </div>
+            <button type="button" class="add-btn" onclick="addFromView('${id}')">${t.addToCart}</button>
+            <details class="qv-acc"><summary>${t.care}</summary><p>${t.careP}</p></details>
+            <details class="qv-acc"><summary>${t.ship}</summary><p>${t.polBody}</p></details>
           </div>
-        </div>
-      `;
+        </div>`;
       openModal("qv-modal");
+    }
+
+    function validItems(items) {
+      return (Array.isArray(items) ? items : []).flatMap((i) => {
+        const p = PRODUCTS.find((x) => x.id === i.id);
+        const qty = Math.floor(Number(i.qty));
+        if (!p || !p.sizes.includes(i.size) || !(qty > 0)) return [];
+        return [{ id: p.id, code: p.code, nameAr: p.nameAr, nameEn: p.nameEn, price: p.price, img: p.img, color: p.colors[0].name, size: i.size, qty }];
+      });
+    }
+
+    function reorder(n) {
+      state.cart = validItems(store.get(STORAGE_KEY_ORDERS, [])[n]?.items);
+      closeModal("account-modal");
+      recalc();
+      openCart();
+    }
+
+    function clearData() {
+      [STORAGE_KEY_ACC, STORAGE_KEY_ORDERS].forEach(store.del);
+      ["acc-name","acc-phone","acc-city","acc-block","acc-street","acc-house","name","phone","city-input","block","street","house","notes"]
+        .forEach((id) => { document.getElementById(id).value = ""; });
+      document.getElementById("acc-gov").selectedIndex = 0;
+      document.getElementById("gov-select").selectedIndex = 0;
+      renderOrders();
+      recalc();
+      document.getElementById("acc-msg").textContent = I18N[state.lang].cleared;
+    }
+
+    let toastTimer;
+    function toast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove("show"), 1800);
+    }
+
+    function setFilter(f) {
+      state.filter = f;
+      if (["S","M","L","XL"].includes(f)) PRODUCTS.forEach((p) => { if (p.sizes.includes(f)) state.pickedSize[p.id] = f; });
+      renderCatalog();
+    }
+
+    function toggleFav(id) {
+      state.favs = state.favs.includes(id) ? state.favs.filter((x) => x !== id) : [...state.favs, id];
+      store.set("auven_favs_v1", state.favs);
+      renderCatalog();
+    }
+
+    function addFromView(id) {
+      const qty = Number(document.getElementById("qv-qty").value) || 1;
+      for (let n = 0; n < qty; n++) addToCart(id);
+      closeModal("qv-modal");
+    }
+
+    function shareProduct(id) {
+      const p = PRODUCTS.find((x) => x.id === id);
+      const data = { title: state.lang === "ar" ? p.nameAr : p.nameEn, url: location.href };
+      if (navigator.share) navigator.share(data).catch(() => {});
+      else navigator.clipboard?.writeText(`${data.title} ${data.url}`).then(() => toast(I18N[state.lang].copied));
     }
 
     function openCart() {
       document.getElementById("backdrop").classList.add("open");
       document.getElementById("drawer").classList.add("open");
+      document.body.classList.add("locked");
     }
     function closeCart() {
       document.getElementById("backdrop").classList.remove("open");
       document.getElementById("drawer").classList.remove("open");
+      document.body.classList.remove("locked");
     }
     function openModal(id) { document.getElementById(id).classList.add("open"); }
     function closeModal(id) { document.getElementById(id).classList.remove("open"); }
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key !== "Escape") return;
+      closeCart();
+      document.querySelectorAll(".modal.open").forEach((m) => m.classList.remove("open"));
+    });
+
+    const saved = store.get(STORAGE_KEY_CART, {});
+    state.cart = validItems(saved.cart);
+    state.promo = PROMOS[saved.promo] ? saved.promo : null;
+    if (state.promo) document.getElementById("promo-input").value = "Nazeir$";
+    if (store.get(STORAGE_KEY_LANG, "ar") === "en") state.lang = "en";
+
+    state.favs = store.get("auven_favs_v1", []);
+    const watcher = "IntersectionObserver" in window
+      ? new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) e.target.classList.add("in"); }), { threshold: 0.15 })
+      : null;
+    document.querySelectorAll(".steps, .faq, .editorial").forEach((el) => el.classList.add("reveal"));
+    document.querySelectorAll(".reveal").forEach((el) => watcher ? watcher.observe(el) : el.classList.add("in"));
+    window.addEventListener("scroll", () => document.getElementById("to-top").classList.toggle("show", window.scrollY > 600), { passive: true });
 
     applyLang();
     loadAccount();
