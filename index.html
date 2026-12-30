@@ -2,76 +2,1120 @@
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>AUVEN CO. — Drop 01</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AUVEN CO. — Drop 01 | Official Store</title>
   <style>
-    body { margin:0; font-family:system-ui,-apple-system,sans-serif; background:#0b0b0c; color:#f4f4f5; }
-    .wrap { max-width:520px; margin:0 auto; padding:24px 16px; }
-    .brand { text-align:center; font-weight:800; letter-spacing:2px; font-size:22px; margin-bottom:18px; }
-    .card { background:#141417; border:1px solid #27272a; border-radius:16px; padding:16px; }
-    .img-box { width:100%; aspect-ratio:4/5; border-radius:12px; overflow:hidden; background:#000; }
-    .img-box img { width:100%; height:100%; object-fit:cover; display:block; }
-    h1 { font-size:18px; margin:14px 0 4px; }
-    .price { color:#a1a1aa; margin-bottom:12px; }
-    .sizes { display:flex; gap:8px; margin-bottom:12px; }
-    .sizes button { flex:1; padding:10px; border-radius:10px; border:1px solid #3f3f46; background:#18181b; color:#fff; cursor:pointer; }
-    .sizes button.active { background:#fff; color:#09090b; border-color:#fff; font-weight:700; }
-    input { width:100%; box-sizing:border-box; padding:11px 12px; border-radius:10px; border:1px solid #3f3f46; background:#09090b; color:#fff; margin-bottom:10px; }
-    .btn { display:block; text-align:center; text-decoration:none; background:#22c55e; color:#052e16; font-weight:800; padding:13px; border-radius:12px; }
-    .note { font-size:12px; color:#a1a1aa; margin-top:10px; line-height:1.5; }
+    :root {
+      --bg: #ffffff;
+      --surface: #f7f7f7;
+      --ink: #111111;
+      --muted: #666666;
+      --line: #e5e5e5;
+      --accent: #111111;
+      --wa: #16a34a;
+      --danger: #b91c1c;
+      --radius: 0px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Kufi Arabic", sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    button, input, select, textarea { font-family: inherit; }
+
+    /* Top Announcement */
+    .announce {
+      background: var(--ink);
+      color: #fff;
+      font-size: 11px;
+      letter-spacing: 0.6px;
+      text-align: center;
+      padding: 8px 14px;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav-wrap {
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 0 20px;
+      height: 62px;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 12px;
+    }
+    .nav-links {
+      display: flex;
+      gap: 20px;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+    }
+    .nav-links button {
+      background: none;
+      border: 0;
+      padding: 0;
+      cursor: pointer;
+      font-size: 12px;
+      letter-spacing: 0.8px;
+      color: var(--ink);
+    }
+    .brand {
+      font-size: 21px;
+      font-weight: 800;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+    .nav-actions {
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      gap: 14px;
+      font-size: 12px;
+    }
+    .icon-btn {
+      background: none;
+      border: 0;
+      padding: 6px 8px;
+      cursor: pointer;
+      font-size: 12px;
+      letter-spacing: 0.5px;
+      color: var(--ink);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    @media (max-width: 900px) {
+      .nav-links { display: none; }
+      .nav-wrap { grid-template-columns: auto 1fr; }
+      .brand { font-size: 17px; letter-spacing: 3px; }
+    }
+
+    /* Search Bar */
+    .search-bar {
+      display: none;
+      border-top: 1px solid var(--line);
+      padding: 12px 20px;
+      background: var(--bg);
+    }
+    .search-bar.open { display: block; }
+    .search-inner {
+      max-width: 1360px;
+      margin: 0 auto;
+      display: flex;
+      gap: 10px;
+    }
+    .search-inner input {
+      flex: 1;
+      border: 1px solid var(--ink);
+      padding: 10px 14px;
+      font-size: 13px;
+      outline: none;
+    }
+
+    /* Hero */
+    .hero {
+      position: relative;
+      height: 72vh;
+      min-height: 460px;
+      max-height: 760px;
+      background: #141414;
+      overflow: hidden;
+      display: flex;
+      align-items: flex-end;
+    }
+    .hero img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 20%;
+      opacity: 0.72;
+    }
+    .hero-overlay {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      padding: 48px 24px;
+      background: linear-gradient(to top, rgba(0,0,0,0.78), rgba(0,0,0,0.05));
+      color: #fff;
+    }
+    .hero-inner { max-width: 1360px; margin: 0 auto; }
+    .hero-kicker { font-size: 11px; letter-spacing: 2.5px; text-transform: uppercase; opacity: 0.85; }
+    .hero h1 { margin: 8px 0 10px; font-size: clamp(28px, 4.5vw, 50px); font-weight: 500; letter-spacing: 1px; }
+    .hero p { margin: 0 0 20px; max-width: 520px; font-size: 14px; color: #e5e5e5; }
+    .btn-light {
+      display: inline-block;
+      background: #fff;
+      color: var(--ink);
+      padding: 12px 26px;
+      font-size: 12px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      border: 1px solid #fff;
+      cursor: pointer;
+    }
+
+    /* Trust Strip */
+    .trust {
+      border-bottom: 1px solid var(--line);
+      background: var(--surface);
+    }
+    .trust-grid {
+      max-width: 1360px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+    }
+    .trust-item {
+      padding: 14px 16px;
+      font-size: 12px;
+      text-align: center;
+      border-left: 1px solid var(--line);
+      color: var(--muted);
+    }
+    .trust-item:last-child { border-left: 0; }
+    .trust-item strong { display: block; color: var(--ink); font-weight: 600; font-size: 12px; }
+    @media (max-width: 780px) {
+      .trust-grid { grid-template-columns: repeat(2, 1fr); }
+      .trust-item:nth-child(2) { border-left: 0; }
+      .trust-item { border-bottom: 1px solid var(--line); }
+    }
+
+    /* Catalog Controls */
+    .section { max-width: 1360px; margin: 0 auto; padding: 36px 20px 64px; }
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 24px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--line);
+    }
+    .filters { display: flex; flex-wrap: wrap; gap: 8px; }
+    .chip {
+      background: transparent;
+      border: 1px solid var(--line);
+      padding: 8px 14px;
+      font-size: 12px;
+      cursor: pointer;
+      color: var(--ink);
+    }
+    .chip.active { background: var(--ink); color: #fff; border-color: var(--ink); }
+    .sort-wrap { display: flex; align-items: center; gap: 10px; font-size: 12px; }
+    .sort-wrap select { border: 1px solid var(--line); padding: 8px 10px; font-size: 12px; background: #fff; }
+
+    /* Product Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px 16px;
+    }
+    @media (max-width: 1080px) { .grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 560px) { .grid { grid-template-columns: 1fr; } }
+
+    .product { display: flex; flex-direction: column; }
+    .media {
+      position: relative;
+      aspect-ratio: 3 / 4;
+      background: var(--surface);
+      overflow: hidden;
+    }
+    .media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 15%;
+      display: block;
+      transition: transform 0.35s ease;
+    }
+    .product:hover .media img { transform: scale(1.03); }
+    .badge {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: #fff;
+      color: var(--ink);
+      padding: 4px 8px;
+      font-size: 10px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+    .quick-view {
+      position: absolute;
+      left: 10px;
+      right: 10px;
+      bottom: 10px;
+      background: rgba(255,255,255,0.94);
+      border: 1px solid var(--ink);
+      padding: 9px;
+      font-size: 11px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+    .meta { padding-top: 10px; }
+    .meta-top { display: flex; justify-content: space-between; gap: 8px; font-size: 13px; }
+    .title { font-weight: 500; }
+    .price { white-space: nowrap; }
+    .sub-meta { font-size: 11px; color: var(--muted); margin-top: 3px; }
+    .swatches { display: flex; gap: 6px; margin-top: 8px; align-items: center; }
+    .swatch {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      border: 1px solid rgba(0,0,0,0.25);
+      cursor: pointer;
+      padding: 0;
+    }
+    .swatch.active { outline: 1.5px solid var(--ink); outline-offset: 2px; }
+    .sizes-row { display: flex; gap: 4px; margin-top: 10px; }
+    .size-btn {
+      flex: 1;
+      border: 1px solid var(--line);
+      background: #fff;
+      padding: 7px 0;
+      font-size: 11px;
+      cursor: pointer;
+    }
+    .size-btn.active { border-color: var(--ink); background: var(--surface); font-weight: 700; }
+    .add-btn {
+      margin-top: 8px;
+      width: 100%;
+      background: var(--ink);
+      color: #fff;
+      border: 0;
+      padding: 10px;
+      font-size: 11px;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+
+    /* Editorial Story */
+    .editorial {
+      margin-top: 56px;
+      border-top: 1px solid var(--line);
+      padding-top: 36px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    @media (max-width: 820px) { .editorial { grid-template-columns: 1fr; } }
+    .editorial h3 { margin: 0 0 8px; font-size: 13px; letter-spacing: 1px; text-transform: uppercase; }
+    .editorial p { margin: 0; font-size: 13px; color: var(--muted); }
+
+    /* Drawer / Cart */
+    .backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.45);
+      z-index: 60;
+      display: none;
+    }
+    .backdrop.open { display: block; }
+    .drawer {
+      position: fixed;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      width: min(460px, 100vw);
+      background: #fff;
+      z-index: 70;
+      display: flex;
+      flex-direction: column;
+      transform: translateX(-100%);
+      transition: transform 0.25s ease;
+      border-right: 1px solid var(--line);
+    }
+    .drawer.open { transform: translateX(0); }
+    .drawer-head {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .drawer-head h2 { margin: 0; font-size: 14px; letter-spacing: 1.5px; text-transform: uppercase; }
+    .drawer-body { flex: 1; overflow-y: auto; padding: 16px 20px; }
+    .free-ship {
+      background: var(--surface);
+      padding: 10px 12px;
+      font-size: 12px;
+      margin-bottom: 14px;
+      border: 1px solid var(--line);
+    }
+    .progress { height: 3px; background: var(--line); margin-top: 6px; }
+    .progress > div { height: 100%; background: var(--ink); transition: width 0.2s; }
+
+    .cart-item {
+      display: grid;
+      grid-template-columns: 68px 1fr;
+      gap: 12px;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .cart-item img { width: 68px; height: 88px; object-fit: cover; background: var(--surface); }
+    .qty { display: inline-flex; align-items: center; border: 1px solid var(--line); margin-top: 8px; }
+    .qty button { width: 26px; height: 26px; border: 0; background: #fff; cursor: pointer; }
+    .qty span { padding: 0 10px; font-size: 12px; }
+    .remove-link { background: none; border: 0; color: var(--muted); font-size: 11px; text-decoration: underline; cursor: pointer; }
+
+    .form-block { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--line); }
+    .form-block h3 { margin: 0 0 10px; font-size: 12px; letter-spacing: 1px; text-transform: uppercase; }
+    .field { margin-bottom: 10px; }
+    .field label { display: block; font-size: 11px; color: var(--muted); margin-bottom: 4px; }
+    .field input, .field select, .field textarea {
+      width: 100%;
+      border: 1px solid var(--line);
+      padding: 10px 12px;
+      font-size: 13px;
+      background: #fff;
+      color: var(--ink);
+    }
+    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .inline-btn {
+      background: var(--ink);
+      color: #fff;
+      border: 0;
+      padding: 0 14px;
+      font-size: 12px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .msg-err { color: var(--danger); font-size: 11px; margin-top: 4px; }
+    .msg-ok { color: var(--wa); font-size: 11px; margin-top: 4px; }
+
+    .totals { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line); font-size: 13px; }
+    .totals div { display: flex; justify-content: space-between; margin-bottom: 6px; }
+    .totals .grand { font-weight: 700; font-size: 15px; border-top: 1px solid var(--line); padding-top: 8px; }
+
+    .drawer-foot { padding: 14px 20px; border-top: 1px solid var(--line); background: #fff; }
+    .checkout-btn {
+      width: 100%;
+      background: var(--wa);
+      color: #fff;
+      border: 0;
+      padding: 14px;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.6px;
+      cursor: pointer;
+      display: block;
+      text-align: center;
+    }
+    .copy-btn {
+      width: 100%;
+      margin-top: 8px;
+      background: #fff;
+      color: var(--ink);
+      border: 1px solid var(--ink);
+      padding: 10px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+
+    /* Modals */
+    .modal {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      background: rgba(0,0,0,0.55);
+    }
+    .modal.open { display: flex; }
+    .modal-card {
+      background: #fff;
+      width: min(760px, 100%);
+      max-height: 90vh;
+      overflow-y: auto;
+      border: 1px solid var(--ink);
+      padding: 22px;
+      position: relative;
+    }
+    .modal-close {
+      position: sticky;
+      top: 0;
+      float: left;
+      background: #fff;
+      border: 1px solid var(--line);
+      padding: 4px 10px;
+      cursor: pointer;
+      font-size: 12px;
+    }
+    .modal-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    @media (max-width: 680px) { .modal-grid { grid-template-columns: 1fr; } }
+    table { width: 100%; border-collapse: collapse; font-size: 12px; margin-top: 10px; }
+    th, td { border: 1px solid var(--line); padding: 8px; text-align: center; }
+    th { background: var(--surface); }
+
+    /* Footer */
+    footer {
+      background: var(--surface);
+      border-top: 1px solid var(--line);
+      padding: 44px 20px 24px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .foot-grid {
+      max-width: 1360px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.5fr repeat(3, 1fr);
+      gap: 28px;
+    }
+    @media (max-width: 820px) { .foot-grid { grid-template-columns: 1fr 1fr; } }
+    footer h4 { margin: 0 0 12px; font-size: 12px; color: var(--ink); letter-spacing: 1px; text-transform: uppercase; }
+    footer ul { list-style: none; margin: 0; padding: 0; }
+    footer li { margin-bottom: 8px; }
+    footer li button { background: none; border: 0; padding: 0; color: var(--muted); cursor: pointer; font-size: 12px; }
+    .foot-bottom {
+      max-width: 1360px;
+      margin: 28px auto 0;
+      padding-top: 16px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 11px;
+    }
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <div class="brand">AUVEN CO.</div>
-    <div class="card">
-      <div class="img-box">
-     <img src="./IMG_9646.png" alt="AUVEN  
-        CO. Drop 01 Hoodie" />
-      </div>
-      <h1>Drop 01 — Heavyweight Hoodie</h1>
-      <div class="price">السعر التجريبي: —</div>
+  <div class="announce">
+    DROP 01 متاح الآن — توصيل مجاني للطلبات فوق 60.000 د.ك • استبدال خلال 14 يوماً
+  </div>
 
-      <div class="sizes" id="sizes">
-        <button type="button" class="active" data-size="M">M</button>
-        <button type="button" data-size="L">L</button>
-        <button type="button" data-size="XL">XL</button>
+  <header>
+    <div class="nav-wrap">
+      <nav class="nav-links">
+        <a href="#catalog">المجموعة</a>
+        <button type="button" onclick="openModal('size-modal')">دليل المقاسات</button>
+        <button type="button" onclick="openModal('policies-modal')">الشحن والاستبدال</button>
+      </nav>
+      <a class="brand" href="#">AUVEN CO.</a>
+      <div class="nav-actions">
+        <button type="button" class="icon-btn" onclick="toggleSearch()">بحث</button>
+        <button type="button" class="icon-btn" onclick="openCart()">
+          السلة (<span id="hdr-count">0</span>)
+        </button>
       </div>
+    </div>
+    <div class="search-bar" id="search-bar">
+      <div class="search-inner">
+        <input id="search-input" type="search" placeholder="ابحث عن قطعة، لون، خامة، أو كود..." oninput="renderCatalog()" />
+        <button type="button" class="chip" onclick="toggleSearch()">إغلاق</button>
+      </div>
+    </div>
+  </header>
 
-      <input id="customer" type="text" placeholder="رقم الجوال أو معرّف الطلب" />
-      <input id="promo" type="text" placeholder="كود الخصم (اختياري)" />
-      <a id="wa" class="btn" href="#" target="_blank" rel="noopener">اطلب عبر واتساب</a>
-      <div class="note">ملاحظة: التحقق النهائي من عدم تكرار كود الخصم يتم عبر قاعدة البيانات (Supabase) قبل اعتماد الطلب.</div>
+  <section class="hero">
+    <img src="./IMG_9646.png" alt="AUVEN CO. Drop 01 Campaign" />
+    <div class="hero-overlay">
+      <div class="hero-inner">
+        <div class="hero-kicker">AUTUMN / WINTER • DROP 01</div>
+        <h1>Heavyweight Essentials</h1>
+        <p>قصّات معمارية، قطن عضوي كثيف 480 GSM، وتشطيبات دقيقة. اختر قطعك وأكمل طلبك في سلة واحدة.</p>
+        <a class="btn-light" href="#catalog">تسوق Drop 01</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="trust">
+    <div class="trust-grid">
+      <div class="trust-item"><strong>480 GSM Heavy Cotton</strong>خامة مقاومة للانكماش</div>
+      <div class="trust-item"><strong>Same-Day Dispatch</strong>شحن سريع حسب المنطقة</div>
+      <div class="trust-item"><strong>14-Day Exchange</strong>استبدال سهل خلال أسبوعين</div>
+      <div class="trust-item"><strong>WhatsApp Concierge</strong>تأكيد فوري قبل الدفع</div>
     </div>
   </div>
 
+  <main class="section" id="catalog">
+    <div class="toolbar">
+      <div class="filters" id="category-filters">
+        <button type="button" class="chip active" data-cat="all" onclick="setCat('all', this)">الكل</button>
+        <button type="button" class="chip" data-cat="hoodies" onclick="setCat('hoodies', this)">هوديز</button>
+        <button type="button" class="chip" data-cat="sets" onclick="setCat('sets', this)">أطقم</button>
+        <button type="button" class="chip" data-cat="accessories" onclick="setCat('accessories', this)">إكسسوارات</button>
+      </div>
+      <div class="sort-wrap">
+        <label for="sort-select">ترتيب:</label>
+        <select id="sort-select" onchange="renderCatalog()">
+          <option value="featured">الأكثر طلباً</option>
+          <option value="price-asc">السعر: من الأقل للأعلى</option>
+          <option value="price-desc">السعر: من الأعلى للأقل</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="grid" id="product-grid"></div>
+
+    <section class="editorial">
+      <div>
+        <h3>الخامة والتفصيل</h3>
+        <p>حياكة دائرية بدون درزات جانبية مزعجة، قبعة مزدوجة الطبقات تحافظ على شكلها، وأطراف مضلعة عالية الكثافة.</p>
+      </div>
+      <div>
+        <h3>التوصيل حسب المنطقة</h3>
+        <p>توصيل مباشر لجميع محافظات الكويت مع تسعير واضح داخل السلة النهائية، أو استلام ذاتي مجاني بالموعد.</p>
+      </div>
+      <div>
+        <h3>الاستبدال والضمان</h3>
+        <p>إذا لم يناسبك المقاس، يمكنك طلب استبدال خلال 14 يوماً بشرط بقاء البطاقات الأصلية وعدم الاستخدام.</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Cart Backdrop & Drawer -->
+  <div class="backdrop" id="backdrop" onclick="closeCart()"></div>
+  <aside class="drawer" id="drawer" aria-label="سلة الطلب النهائي">
+    <div class="drawer-head">
+      <h2>سلة الطلب النهائي</h2>
+      <button type="button" class="icon-btn" onclick="closeCart()">إغلاق ✕</button>
+    </div>
+
+    <div class="drawer-body">
+      <div class="free-ship" id="free-ship-box">
+        <div id="free-ship-text">أضف منتجات للحصول على شحن مجاني فوق 60.000 د.ك</div>
+        <div class="progress"><div id="free-ship-bar" style="width:0%"></div></div>
+      </div>
+
+      <div id="cart-items"></div>
+
+      <div class="form-block">
+        <h3>التوصيل والعنوان</h3>
+        <div class="field">
+          <label for="area-select">المنطقة / المحافظة</label>
+          <select id="area-select" onchange="recalc()">
+            <option value="hawally" data-fee="2.000">حولي / السالمية / الجابرية (2.000 د.ك)</option>
+            <option value="capital" data-fee="2.500">العاصمة / الشويخ / الدسمة (2.500 د.ك)</option>
+            <option value="farwaniya" data-fee="2.750">الفروانية / العارضية / صباح الناصر (2.750 د.ك)</option>
+            <option value="mubarak" data-fee="2.750">مبارك الكبير / القرين / القصور (2.750 د.ك)</option>
+            <option value="ahmadi" data-fee="3.500">الأحمدي / الفحيحيل / المنقف (3.500 د.ك)</option>
+            <option value="jahra" data-fee="3.500">الجهراء / القصر / النسيم (3.500 د.ك)</option>
+            <option value="pickup" data-fee="0.000">استلام ذاتي — مجاني (0.000 د.ك)</option>
+          </select>
+        </div>
+
+        <div class="row-2">
+          <div class="field">
+            <label for="block">القطعة</label>
+            <input id="block" type="text" placeholder="مثال: 4" oninput="recalc()" />
+          </div>
+          <div class="field">
+            <label for="street">الشارع</label>
+            <input id="street" type="text" placeholder="مثال: 10" oninput="recalc()" />
+          </div>
+        </div>
+
+        <div class="row-2">
+          <div class="field">
+            <label for="house">المنزل / الدور</label>
+            <input id="house" type="text" placeholder="مثال: 12" oninput="recalc()" />
+          </div>
+          <div class="field">
+            <label for="phone">رقم التلفون *</label>
+            <input id="phone" type="tel" placeholder="مثال: 99xxxxxx" oninput="recalc()" />
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="notes">ملاحظات للمندوب (اختياري)</label>
+          <textarea id="notes" rows="2" placeholder="وقت مفضل للتوصيل أو تعليمات الدخول" oninput="recalc()"></textarea>
+        </div>
+      </div>
+
+      <div class="form-block">
+        <h3>كود الخصم</h3>
+        <div style="display:flex; gap:8px;">
+          <input id="promo-input" type="text" placeholder="AUVEN10 أو DROP01" style="flex:1; border:1px solid var(--line); padding:10px 12px; font-size:13px;" />
+          <button type="button" class="inline-btn" onclick="applyPromo()">تطبيق</button>
+        </div>
+        <div id="promo-msg"></div>
+      </div>
+
+      <div class="totals">
+        <div><span>المجموع الفرعي</span><span id="t-sub">0.000 د.ك</span></div>
+        <div><span>الخصم</span><span id="t-disc">0.000 د.ك</span></div>
+        <div><span>التوصيل</span><span id="t-ship">0.000 د.ك</span></div>
+        <div class="grand"><span>الإجمالي النهائي</span><span id="t-total">0.000 د.ك</span></div>
+      </div>
+      <div class="msg-err" id="form-err"></div>
+    </div>
+
+    <div class="drawer-foot">
+      <a id="wa-checkout" class="checkout-btn" href="#" target="_blank" rel="noopener" onclick="return validateBeforeSend(event)">
+        إتمام الطلب عبر واتساب
+      </a>
+      <button type="button" class="copy-btn" onclick="copySummary()">نسخ ملخص الطلب</button>
+      <div class="msg-ok" id="copy-msg" style="text-align:center;"></div>
+    </div>
+  </aside>
+
+  <!-- Quick View Modal -->
+  <div class="modal" id="qv-modal" onclick="if(event.target===this)closeModal('qv-modal')">
+    <div class="modal-card">
+      <button type="button" class="modal-close" onclick="closeModal('qv-modal')">إغلاق</button>
+      <div class="modal-grid" id="qv-content"></div>
+    </div>
+  </div>
+
+  <!-- Size Guide Modal -->
+  <div class="modal" id="size-modal" onclick="if(event.target===this)closeModal('size-modal')">
+    <div class="modal-card">
+      <button type="button" class="modal-close" onclick="closeModal('size-modal')">إغلاق</button>
+      <h2 style="margin:0 0 8px; font-size:16px;">دليل المقاسات — Drop 01 (بالسنتيمتر)</h2>
+      <p style="margin:0; font-size:12px; color:var(--muted);">القصّة Boxy / Relaxed. إذا كنت تفضّل ملاءمة أضيق اختر مقاساً أصغر.</p>
+      <table>
+        <thead>
+          <tr><th>المقاس</th><th>العرض (Chest)</th><th>الطول (Length)</th><th>الكتف (Shoulder)</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>S</td><td>58 cm</td><td>67 cm</td><td>55 cm</td></tr>
+          <tr><td>M</td><td>61 cm</td><td>70 cm</td><td>58 cm</td></tr>
+          <tr><td>L</td><td>64 cm</td><td>73 cm</td><td>61 cm</td></tr>
+          <tr><td>XL</td><td>68 cm</td><td>76 cm</td><td>64 cm</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Policies Modal -->
+  <div class="modal" id="policies-modal" onclick="if(event.target===this)closeModal('policies-modal')">
+    <div class="modal-card">
+      <button type="button" class="modal-close" onclick="closeModal('policies-modal')">إغلاق</button>
+      <h2 style="margin:0 0 12px; font-size:16px;">سياسة الشحن والاستبدال والخصوصية</h2>
+      <p style="font-size:13px;"><strong>الشحن:</strong> يُحتسب حسب المنطقة المختارة في السلة، ومجاني للطلبات بقيمة 60.000 د.ك فأعلى بعد الخصم.</p>
+      <p style="font-size:13px;"><strong>الاستبدال:</strong> متاح خلال 14 يوماً من تاريخ الاستلام للمقاسات غير المستخدمة مع كامل الملحقات.</p>
+      <p style="font-size:13px;"><strong>العناية:</strong> غسيل بارد مقلوباً، تجفيف طبيعي بعيداً عن المجفف الحراري العالي.</p>
+    </div>
+  </div>
+
+  <footer>
+    <div class="foot-grid">
+      <div>
+        <h4>AUVEN CO.</h4>
+        <p>علامة أزياء معاصرة تركز على القصّات الدقيقة والخامات الثقيلة لإصدارات Drop 01.</p>
+      </div>
+      <div>
+        <h4>المتجر</h4>
+        <ul>
+          <li><button type="button" onclick="setCat('hoodies')">هوديز</button></li>
+          <li><button type="button" onclick="setCat('sets')">أطقم</button></li>
+          <li><button type="button" onclick="setCat('accessories')">إكسسوارات</button></li>
+        </ul>
+      </div>
+      <div>
+        <h4>خدمة العملاء</h4>
+        <ul>
+          <li><button type="button" onclick="openModal('size-modal')">دليل المقاسات</button></li>
+          <li><button type="button" onclick="openModal('policies-modal')">الشحن والاستبدال</button></li>
+          <li><button type="button" onclick="openCart()">سلة الطلب النهائي</button></li>
+        </ul>
+      </div>
+      <div>
+        <h4>التواصل</h4>
+        <ul>
+          <li>واتساب: +965 6554 9841</li>
+          <li>الكويت — جميع المحافظات</li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 AUVEN CO. All rights reserved.</span>
+      <span>Drop 01 • Static Storefront</span>
+    </div>
+  </footer>
+
   <script>
     const WHATSAPP_PHONE = "96565549841";
-    let selectedSize = "M";
-    const sizeBtns = document.querySelectorAll("#sizes button");
-    const waLink = document.getElementById("wa");
+    const CURRENCY = "د.ك";
+    const FREE_SHIP_THRESHOLD = 60;
 
-    function updateLink() {
-      const customer = document.getElementById("customer").value.trim();
-      const promo = document.getElementById("promo").value.trim().toUpperCase();
-      const text = encodeURIComponent(
-        `طلب جديد - AUVEN CO. (Drop 01)\nالمقاس: ${selectedSize}\nالمعرّف: ${customer || "-"}\nكود الخصم: ${promo || "لا يوجد"}`
-      );
-      waLink.href = `https://wa.me/${WHATSAPP_PHONE}?text=${text}`;
-    }
+    const CATALOG = [
+      {
+        id: "hv-hoodie-obs",
+        sku: "AUV-01-BLK",
+        name: "Heavyweight Boxy Hoodie",
+        cat: "hoodies",
+        badge: "Drop 01",
+        price: 28.000,
+        fabric: "100% قطن عضوي 480 GSM",
+        fit: "Boxy Relaxed Fit",
+        care: "غسيل بارد مقلوب • بدون مبيض",
+        img: "./IMG_9646.png",
+        colors: [
+          { name: "Obsidian Black", hex: "#141414" },
+          { name: "Charcoal Wash", hex: "#4a4a4e" }
+        ],
+        sizes: ["S", "M", "L", "XL"]
+      },
+      {
+        id: "hv-hoodie-ash",
+        sku: "AUV-01-ASH",
+        name: "Vintage Wash Hoodie",
+        cat: "hoodies",
+        badge: "Limited",
+        price: 30.000,
+        fabric: "قطن معالج بالإنزيم 500 GSM",
+        fit: "Dropped Shoulder",
+        care: "غسيل يدوي أو بارد لطيف",
+        img: "./IMG_9646.png",
+        colors: [
+          { name: "Washed Slate", hex: "#5a5d62" },
+          { name: "Pitch Black", hex: "#0f0f0f" }
+        ],
+        sizes: ["M", "L", "XL"]
+      },
+      {
+        id: "track-set-01",
+        sku: "AUV-01-SET",
+        name: "Drop 01 Two-Piece Set",
+        cat: "sets",
+        badge: "Best Value",
+        price: 48.000,
+        fabric: "هودي + بنطال قطن ثقيل",
+        fit: "Relaxed Fit",
+        care: "يُغسل مع ألوان متشابهة",
+        img: "./IMG_9646.png",
+        colors: [
+          { name: "Obsidian Black", hex: "#141414" }
+        ],
+        sizes: ["S", "M", "L", "XL"]
+      },
+      {
+        id: "cap-01",
+        sku: "AUV-01-CAP",
+        name: "Structured Arch Cap",
+        cat: "accessories",
+        badge: "New",
+        price: 11.000,
+        fabric: "تويل قطني مطرّز بارز",
+        fit: "One Size (Adjustable)",
+        care: "تنظيف موضعي فقط",
+        img: "./IMG_9646.png",
+        colors: [
+          { name: "Black", hex: "#111111" },
+          { name: "Stone", hex: "#d6d3cd" }
+        ],
+        sizes: ["OS"]
+      }
+    ];
 
-    sizeBtns.forEach(btn => {
-      btn.addEventListener("click", () => {
-        sizeBtns.forEach(b => b.classList.remove("active"));
-        btn.classList.add("active");
-        selectedSize = btn.dataset.size;
-        updateLink();
-      });
+    const PROMOS = {
+      AUVEN10: { type: "percent", value: 0.10, label: "خصم 10%" },
+      DROP01: { type: "fixed", value: 4.000, label: "خصم 4.000 د.ك" }
+    };
+
+    const state = {
+      cat: "all",
+      pickedColor: {},
+      pickedSize: {},
+      cart: [],
+      promo: null
+    };
+
+    CATALOG.forEach((p) => {
+      state.pickedColor[p.id] = p.colors[0].name;
+      state.pickedSize[p.id] = p.sizes[0];
     });
 
-    document.getElementById("customer").addEventListener("input", updateLink);
-    document.getElementById("promo").addEventListener("input", updateLink);
-    updateLink();
+    const fmt = (n) => `${Number(n).toFixed(3)} ${CURRENCY}`;
+
+    function setCat(cat, btn) {
+      state.cat = cat;
+      document.querySelectorAll("#category-filters .chip").forEach((b) => {
+        b.classList.toggle("active", btn ? b === btn : b.dataset.cat === cat);
+      });
+      renderCatalog();
+      document.getElementById("catalog").scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    function toggleSearch() {
+      const bar = document.getElementById("search-bar");
+      bar.classList.toggle("open");
+      if (bar.classList.contains("open")) document.getElementById("search-input").focus();
+    }
+
+    function renderCatalog() {
+      const q = (document.getElementById("search-input").value || "").trim().toLowerCase();
+      const sort = document.getElementById("sort-select").value;
+
+      let list = CATALOG.filter((p) => {
+        const matchCat = state.cat === "all" || p.cat === state.cat;
+        const matchQ = !q || [p.name, p.sku, p.fabric, p.fit].some((v) => v.toLowerCase().includes(q));
+        return matchCat && matchQ;
+      });
+
+      if (sort === "price-asc") list.sort((a, b) => a.price - b.price);
+      if (sort === "price-desc") list.sort((a, b) => b.price - a.price);
+
+      const grid = document.getElementById("product-grid");
+      if (!list.length) {
+        grid.innerHTML = `<p style="grid-column:1/-1; color:var(--muted);">لا توجد منتجات مطابقة للبحث.</p>`;
+        return;
+      }
+
+      grid.innerHTML = list.map((p) => {
+        const activeColor = state.pickedColor[p.id];
+        const activeSize = state.pickedSize[p.id];
+        return `
+          <article class="product">
+            <div class="media">
+              <img src="${p.img}" alt="${p.name}" />
+              <span class="badge">${p.badge}</span>
+              <button type="button" class="quick-view" onclick="openQuickView('${p.id}')">تفاصيل القطعة</button>
+            </div>
+            <div class="meta">
+              <div class="meta-top">
+                <span class="title">${p.name}</span>
+                <span class="price">${fmt(p.price)}</span>
+              </div>
+              <div class="sub-meta">${p.fit} • ${activeColor}</div>
+              <div class="swatches">
+                ${p.colors.map((c) => `
+                  <button type="button" class="swatch ${c.name === activeColor ? "active" : ""}"
+                    style="background:${c.hex}" title="${c.name}"
+                    onclick="pickColor('${p.id}','${c.name}')"></button>
+                `).join("")}
+              </div>
+              <div class="sizes-row">
+                ${p.sizes.map((s) => `
+                  <button type="button" class="size-btn ${s === activeSize ? "active" : ""}"
+                    onclick="pickSize('${p.id}','${s}')">${s}</button>
+                `).join("")}
+              </div>
+              <button type="button" class="add-btn" onclick="addToCart('${p.id}')">إضافة إلى السلة</button>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function pickColor(id, color) { state.pickedColor[id] = color; renderCatalog(); }
+    function pickSize(id, size) { state.pickedSize[id] = size; renderCatalog(); }
+
+    function addToCart(id) {
+      const p = CATALOG.find((x) => x.id === id);
+      const color = state.pickedColor[id];
+      const size = state.pickedSize[id];
+      const found = state.cart.find((i) => i.id === id && i.color === color && i.size === size);
+      if (found) found.qty += 1;
+      else state.cart.push({ id: p.id, sku: p.sku, name: p.name, price: p.price, img: p.img, color, size, qty: 1 });
+      recalc();
+      openCart();
+    }
+
+    function changeQty(idx, delta) {
+      state.cart[idx].qty += delta;
+      if (state.cart[idx].qty <= 0) state.cart.splice(idx, 1);
+      recalc();
+    }
+
+    function removeItem(idx) {
+      state.cart.splice(idx, 1);
+      recalc();
+    }
+
+    function applyPromo() {
+      const code = document.getElementById("promo-input").value.trim().toUpperCase();
+      const msg = document.getElementById("promo-msg");
+      if (!code) {
+        state.promo = null;
+        msg.textContent = "";
+        recalc();
+        return;
+      }
+      if (PROMOS[code]) {
+        state.promo = code;
+        msg.className = "msg-ok";
+        msg.textContent = `تم تطبيق الكود ${code} (${PROMOS[code].label})`;
+      } else {
+        state.promo = null;
+        msg.className = "msg-err";
+        msg.textContent = "كود الخصم غير صالح.";
+      }
+      recalc();
+    }
+
+    function calcSummary() {
+      const subtotal = state.cart.reduce((s, i) => s + i.price * i.qty, 0);
+      let discount = 0;
+      if (state.promo && subtotal > 0) {
+        const rule = PROMOS[state.promo];
+        discount = rule.type === "percent" ? subtotal * rule.value : Math.min(rule.value, subtotal);
+      }
+      const afterDisc = Math.max(0, subtotal - discount);
+      const areaSel = document.getElementById("area-select");
+      const areaOpt = areaSel.options[areaSel.selectedIndex];
+      const baseFee = Number(areaOpt.dataset.fee || 0);
+      const shipping = state.cart.length === 0 || afterDisc >= FREE_SHIP_THRESHOLD ? 0 : baseFee;
+      const total = afterDisc + shipping;
+      return { subtotal, discount, afterDisc, shipping, total, areaText: areaOpt.textContent };
+    }
+
+    function buildWhatsAppMessage(summary) {
+      const items = state.cart.length
+        ? state.cart.map((i, idx) =>
+            `${idx + 1}. ${i.name} [${i.sku}] — اللون: ${i.color} | المقاس: ${i.size} | الكمية: ${i.qty} | ${fmt(i.price * i.qty)}`
+          ).join("\n")
+        : "لا توجد عناصر";
+
+      const block = document.getElementById("block").value.trim() || "-";
+      const street = document.getElementById("street").value.trim() || "-";
+      const house = document.getElementById("house").value.trim() || "-";
+      const phone = document.getElementById("phone").value.trim() || "-";
+      const notes = document.getElementById("notes").value.trim() || "لا يوجد";
+
+      return [
+        "طلب جديد — AUVEN CO. (Drop 01)",
+        "------------------------------",
+        items,
+        "------------------------------",
+        `المنطقة: ${summary.areaText}`,
+        `العنوان: قطعة ${block}، شارع ${street}، منزل ${house}`,
+        `رقم التلفون: ${phone}`,
+        `ملاحظات: ${notes}`,
+        `كود الخصم: ${state.promo || "لا يوجد"}`,
+        `المجموع الفرعي: ${fmt(summary.subtotal)}`,
+        `الخصم: -${fmt(summary.discount)}`,
+        `التوصيل: ${fmt(summary.shipping)}`,
+        `الإجمالي النهائي: ${fmt(summary.total)}`
+      ].join("\n");
+    }
+
+    function recalc() {
+      const count = state.cart.reduce((s, i) => s + i.qty, 0);
+      document.getElementById("hdr-count").textContent = count;
+
+      const listEl = document.getElementById("cart-items");
+      if (!state.cart.length) {
+        listEl.innerHTML = `<p style="color:var(--muted); font-size:13px;">السلة فارغة. اختر قطعة من المجموعة لإضافتها.</p>`;
+      } else {
+        listEl.innerHTML = state.cart.map((item, idx) => `
+          <div class="cart-item">
+            <img src="${item.img}" alt="${item.name}" />
+            <div>
+              <div style="display:flex; justify-content:space-between; gap:8px; font-size:13px;">
+                <strong>${item.name}</strong>
+                <span>${fmt(item.price * item.qty)}</span>
+              </div>
+              <div style="font-size:11px; color:var(--muted); margin-top:2px;">
+                اللون: ${item.color} • المقاس: ${item.size} • ${item.sku}
+              </div>
+              <div style="display:flex; justify-content:space-between; align-items:center;">
+                <div class="qty">
+                  <button type="button" onclick="changeQty(${idx},-1)">-</button>
+                  <span>${item.qty}</span>
+                  <button type="button" onclick="changeQty(${idx},1)">+</button>
+                </div>
+                <button type="button" class="remove-link" onclick="removeItem(${idx})">حذف</button>
+              </div>
+            </div>
+          </div>
+        `).join("");
+      }
+
+      const s = calcSummary();
+      const pct = Math.min(100, (s.afterDisc / FREE_SHIP_THRESHOLD) * 100);
+      document.getElementById("free-ship-bar").style.width = `${pct}%`;
+      document.getElementById("free-ship-text").textContent =
+        s.afterDisc >= FREE_SHIP_THRESHOLD && state.cart.length
+          ? "مبروك! حصلت على شحن مجاني."
+          : `أضف ${fmt(Math.max(0, FREE_SHIP_THRESHOLD - s.afterDisc))} للحصول على شحن مجاني.`;
+
+      document.getElementById("t-sub").textContent = fmt(s.subtotal);
+      document.getElementById("t-disc").textContent = `-${fmt(s.discount)}`;
+      document.getElementById("t-ship").textContent = fmt(s.shipping);
+      document.getElementById("t-total").textContent = fmt(s.total);
+
+      const msg = buildWhatsAppMessage(s);
+      document.getElementById("wa-checkout").href =
+        `https://wa.me/${WHATSAPP_PHONE}?text=${encodeURIComponent(msg)}`;
+    }
+
+    function validateBeforeSend(e) {
+      const err = document.getElementById("form-err");
+      const phone = document.getElementById("phone").value.trim();
+      if (!state.cart.length) {
+        e.preventDefault();
+        err.textContent = "أضف منتجاً واحداً على الأقل إلى السلة قبل الإرسال.";
+        return false;
+      }
+      if (phone.length < 7) {
+        e.preventDefault();
+        err.textContent = "يرجى إدخال رقم تلفون صحيح للتواصل وتأكيد الطلب.";
+        document.getElementById("phone").focus();
+        return false;
+      }
+      err.textContent = "";
+      return true;
+    }
+
+    function copySummary() {
+      const s = calcSummary();
+      const text = buildWhatsAppMessage(s);
+      navigator.clipboard?.writeText(text);
+      document.getElementById("copy-msg").textContent = "تم نسخ ملخص الطلب.";
+      setTimeout(() => { document.getElementById("copy-msg").textContent = ""; }, 2200);
+    }
+
+    function openQuickView(id) {
+      const p = CATALOG.find((x) => x.id === id);
+      document.getElementById("qv-content").innerHTML = `
+        <img src="${p.img}" alt="${p.name}" style="width:100%; aspect-ratio:3/4; object-fit:cover; background:var(--surface);" />
+        <div>
+          <div style="font-size:11px; color:var(--muted);">${p.sku} • ${p.badge}</div>
+          <h2 style="margin:6px 0; font-size:20px;">${p.name}</h2>
+          <div style="font-size:16px; font-weight:600; margin-bottom:12px;">${fmt(p.price)}</div>
+          <p style="font-size:13px; color:var(--muted);">
+            <strong>الخامة:</strong> ${p.fabric}<br/>
+            <strong>القصّة:</strong> ${p.fit}<br/>
+            <strong>العناية:</strong> ${p.care}
+          </p>
+          <button type="button" class="add-btn" style="margin-top:16px;" onclick="addToCart('${p.id}'); closeModal('qv-modal');">
+            إضافة إلى السلة
+          </button>
+        </div>
+      `;
+      openModal("qv-modal");
+    }
+
+    function openCart() {
+      document.getElementById("backdrop").classList.add("open");
+      document.getElementById("drawer").classList.add("open");
+    }
+    function closeCart() {
+      document.getElementById("backdrop").classList.remove("open");
+      document.getElementById("drawer").classList.remove("open");
+    }
+    function openModal(id) { document.getElementById(id).classList.add("open"); }
+    function closeModal(id) { document.getElementById(id).classList.remove("open"); }
+
+    renderCatalog();
+    recalc();
   </script>
 </body>
 </html>
